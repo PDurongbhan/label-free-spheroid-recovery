@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: >-
+  This software accompanies a paper; please cite the paper rather than the software.
+  Full citation to be added on publication.
+title: "label-free-spheroid-recovery"
+abstract: >-
+  Code for the paper "What a virtual stain reads from the specimen and what it fills in from
+  training": the analysis of brightfield-to-fluorescence prediction in spheroids, its checks,
+  and one command that recomputes the paper's numbers from the deposited images and trained models.
+type: software
+authors:
+  - family-names: Durongbhan
+    given-names: Pholpat
+    email: p.durongbhan@kyudai.jp
+    orcid: "https://orcid.org/0000-0002-5164-3482"
+repository-code: "https://github.com/PDurongbhan/label-free-spheroid-recovery"
+license: MIT
+version: 1.0.0
+date-released: "2026-12-24"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25549496"
+    description: "Archived release of this repository, with the trained models"

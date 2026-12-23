@@ -1,0 +1,43 @@
+# Copy to config.yaml and set the two absolute paths.
+#
+#     cp config.example.yaml config.yaml
+
+# Directory of the images. One subdirectory per optical section, each containing
+# <ID>_brightfield.tif, <ID>_actin.tif and <ID>_nuclei.tif.
+processed_dir: /absolute/path/to/processed
+
+# Table of the sections (the manifest), relative to the repository root.
+manifest_path: manifest/spheroid_data_catalogue_public.xlsx
+
+# Directory for model weights. Large and regenerable, so kept outside git.
+# For a fresh clone, point this at the unpacked checkpoint download.
+runs_dir: /absolute/path/to/checkpoints
+
+# Directory for scored results, relative to the repository root.
+outputs_dir: outputs
+
+# Default initialisation for training. Every training script also accepts --seed.
+# Checkpoint directories always end in _seed<n>. Output files gain a _seed<n> suffix for any
+# seed other than 0, so results from different seeds sit side by side instead of overwriting.
+seed: 0
+
+# Cell types and the sections excluded from each. Exclusions were decided by inspecting the
+# brightfield image, before any score was computed. Sections that fail the standard table
+# filters (usable, x60, condition none, not a crop split, qc_pass not "no") are removed
+# earlier and are not listed here.
+cohorts:
+  hmsc:
+    cell_type: hMSC
+    exclude: []
+
+  mc3t3:
+    cell_type: MC3T3-E1
+    exclude:
+      - MC018            # part of a neighbouring spheroid intrudes into the frame
+      - MC029            # out of focus
+      - MC032            # out of focus
+      - MC033            # out of focus
+
+  atdc5:
+    cell_type: ATDC5
+    exclude: []

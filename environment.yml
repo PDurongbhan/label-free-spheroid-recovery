@@ -1,0 +1,46 @@
+# Environment for label-free-spheroid-recovery.
+#
+#     conda env create -f environment.yml
+#     conda activate label-free-spheroid-recovery
+#     python -c "import src.envcheck"        # or run either check; both import it
+#
+# numpy, scipy and torch must come from the same wheel family. Each ships its own linear-algebra
+# backend, and two families in one process leave numpy's unusable: the interpreter then stops
+# without a Python exception. Conda is therefore limited to the interpreter and the packages with
+# no numeric backend of their own, and everything numeric comes from pip, in one family.
+#
+# Do not regenerate this file with `conda env export`. After a pip install of numpy over a conda
+# one, an export still pins numpy to conda-forge. Edit this file by hand against a working runtime.
+#
+# Versions are those that produced the released results. GPU is optional: both checks run on CPU,
+# the retrain check more slowly. For a CPU-only install replace the torch line with the CPU wheel
+# from https://pytorch.org and drop the --extra-index-url.
+
+name: label-free-spheroid-recovery
+
+channels:
+  - conda-forge
+  - nodefaults
+
+dependencies:
+  - python=3.11.15
+  - pip
+
+  # No numeric backend of their own, so conda is safe here.
+  - pyyaml=6.0.3
+  - tqdm
+
+  - pip:
+      # One family. numpy, scipy and torch below all resolve to the same OpenBLAS build.
+      - numpy==2.4.6
+      - scipy==1.17.1
+      - pandas==2.3.3
+      - scikit-image==0.26.0
+      - scikit-learn==1.9.0
+      - matplotlib==3.11.0
+      - pillow==12.3.0
+      - tifffile==2025.5.10
+      - openpyxl==3.1.5          # reads the deposited manifest
+      # CUDA 12.8 build. Verified against driver-provided CUDA 12.8.
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - torch==2.11.0+cu128

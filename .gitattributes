@@ -1,0 +1,11 @@
+# The same bytes in every checkout.
+#
+# Two functions named config_hash digest the bytes of src/masks.py, src/measures.py and src/dataset.py,
+# and one of them also those of src/ladder_common.py. nuclei_recover.py refuses to train when the digest
+# is not the one in the signed nuclei audit. The repository stores LF, and a Windows checkout would
+# convert to CRLF by default (core.autocrlf=true), which gives another digest although nothing has
+# changed. Pinning the checkout to LF keeps the bytes on disk equal to the stored blobs.
+
+* text=auto eol=lf
+
+*.xlsx binary

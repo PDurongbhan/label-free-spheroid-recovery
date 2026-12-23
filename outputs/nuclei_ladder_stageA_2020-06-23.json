@@ -1,0 +1,96 @@
+{
+  "stage": "nuclei_ladder_stageA",
+  "design": "context_held_constant",
+  "holdout": "2020-06-23",
+  "size": 512,
+  "target_channel": "C001",
+  "cortex_band": [
+    0.0,
+    0.2
+  ],
+  "nbins": 20,
+  "rungs": [
+    "geometry_only",
+    "geometry_context",
+    "radial_context",
+    "outershell_context",
+    "full"
+  ],
+  "tensor_assertions_pass": true,
+  "exterior_equality_gate_pass": true,
+  "density_sigma": 5.521816494417676,
+  "sigma_collapse_guard": {
+    "median_count": 38.5,
+    "frac_le1": 0.0,
+    "frac_merged": 0.0,
+    "g1": false,
+    "g2": false,
+    "g3": false
+  },
+  "sigma_collapsed": false,
+  "gate_ok": true,
+  "tensor_hashes": {
+    "HM002": {
+      "geometry_only": "b0558b881761478d",
+      "geometry_context": "b1e9b37ad0756bfa",
+      "radial_context": "5796f9ba00c94471",
+      "outershell_context": "ab6e11b4e440422b",
+      "full": "a58f66a952496b06"
+    },
+    "HM003": {
+      "geometry_only": "8a040445a2739960",
+      "geometry_context": "92aee4bd72507373",
+      "radial_context": "9f3bbabbb84ba517",
+      "outershell_context": "eed9cd7942b3786f",
+      "full": "bd76d327a4507d45"
+    },
+    "HM004": {
+      "geometry_only": "813acf40d4132cc1",
+      "geometry_context": "c67bf168c0a71ef1",
+      "radial_context": "0401d9a24051fafb",
+      "outershell_context": "9666cf5a2e057290",
+      "full": "32e5140d5577fe06"
+    },
+    "HM005": {
+      "geometry_only": "4d3f61f35d19a430",
+      "geometry_context": "00dd42bd40391ad9",
+      "radial_context": "5e518716a7d72fc4",
+      "outershell_context": "b1b6e744e970552c",
+      "full": "4758e47f705f241c"
+    },
+    "HM006": {
+      "geometry_only": "17c60954c6366169",
+      "geometry_context": "2c52734ac5266491",
+      "radial_context": "130206bd66295c23",
+      "outershell_context": "d51e48c86bc3b615",
+      "full": "c96d193ea8771293"
+    },
+    "HM007": {
+      "geometry_only": "1e256985c5f888be",
+      "geometry_context": "3f9e82c8cf9531cc",
+      "radial_context": "37410c8067fade3a",
+      "outershell_context": "fb3759e1099de6bb",
+      "full": "ba2fc32d7baebe69"
+    }
+  },
+  "exterior_fraction_mean": 0.8027400970458984,
+  "truth_shell_core": {
+    "HM002": 0.5366457528430826,
+    "HM003": 0.4684608189061526,
+    "HM004": 1.0606045398174921,
+    "HM005": 0.6555090504896774,
+    "HM006": 0.38050379511476884,
+    "HM007": 0.4931553421026846
+  },
+  "truth_shell_core_mean": 0.5991465498789763,
+  "val_ids": [
+    "HM002",
+    "HM003",
+    "HM004",
+    "HM005",
+    "HM006",
+    "HM007"
+  ],
+  "config_data_hash": "df7edc63572e8ccc",
+  "approved": true
+}

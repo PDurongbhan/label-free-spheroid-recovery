@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# large binaries: these live in the Zenodo deposit, not in git
+*.pt
+*.tif
+*.tiff
+*.npz
+
+# machine-specific paths; config.example.yaml is committed instead
+config.yaml
+
+Thumbs.db
+.DS_Store
